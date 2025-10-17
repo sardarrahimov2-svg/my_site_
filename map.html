@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Карта мира Страны</title>
+  <meta name="description" content="Интерактивная карта: выбери страну и перейди к фактам." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ 
+
+  <header class="site-header">
+    <div class="branding"><span class="logo-sm"></span><strong>СТРАНЫ</strong></div>
+  <nav>
+  <a class="btn-ghost" href="index.html">Вход</a>
+  <a class="btn-ghost" href="countries.html">Страны</a>
+  <a class="btn-ghost" href="map.html">Карта</a>
+  <a class="btn-ghost" href="quiz.html">Викторина</a>
+  <a class="btn-ghost" href="planner.html">Планировщик</a>
+  <a class="btn-ghost" href="gallery.html">Галерея</a>
+  <a class="btn-ghost" href="about.html">О проекте</a>
+  <a class="btn-ghost" href="contact.html">Контакты</a>
+</nav>
+
+  </header>
+
+  <main id="main" class="container fade-in">
+    <section class="card span-2">
+      <h1>Карта мира</h1>
+      <p class="muted">Нажми на метку страны, чтобы открыть страницу с фактами и городами.</p>
+    </section>
+
+    <section class="card span-2 map-wrap">
+      <!-- Абстрактная, но симпатичная карта (легкий SVG) -->
+      <svg class="world-svg" viewBox="0 0 1200 600" role="img" aria-label="Абстрактная карта мира">
+        <!-- континенты: просто мягкие формы -->
+        <g class="continent">
+          <path d="M130,220 C200,150 380,140 450,200 C520,260 420,340 320,360 C240,375 120,310 130,220 Z" />
+          <path d="M680,180 C760,130 900,140 980,210 C1040,260 960,330 860,340 C800,350 700,310 680,260 Z" />
+          <path d="M580,380 C660,350 740,380 780,430 C810,470 760,520 700,530 C620,540 550,500 560,440 Z" />
+        </g>
+
+        <!-- метки стран -->
+        <a xlink:href="countries.html" class="pin" aria-label="Кыргызстан">
+          <circle cx="410" cy="250" r="8"></circle>
+          <text x="410" y="245">Кыргызстан</text>
+        </a>
+
+        <a xlink:href="countries.html" class="pin" aria-label="Япония">
+          <circle cx="980" cy="250" r="8"></circle>
+          <text x="980" y="245">Япония</text>
+        </a>
+
+        <a xlink:href="countries.html" class="pin" aria-label="Италия">
+          <circle cx="650" cy="255" r="8"></circle>
+          <text x="650" y="250">Италия</text>
+        </a>
+
+        <a xlink:href="countries.html" class="pin" aria-label="США">
+          <circle cx="220" cy="260" r="8"></circle>
+          <text x="220" y="255">США</text>
+        </a>
+
+        <a xlink:href="countries.html" class="pin" aria-label="Турция">
+          <circle cx="600" cy="240" r="8"></circle>
+          <text x="600" y="235">Турция</text>
+        </a>
+      </svg>
+
+      <p class="muted small-hint">Подсказка: точки и названия кликабельны.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">2025</footer>
+</body>
+</html>

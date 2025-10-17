@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Планировщик поездки Страны</title>
+  <meta name="description" content="Форма планирования поездки: страна, даты и цель визита." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="branding"><span class="logo-sm"></span><strong>СТРАНЫ</strong></div>
+    <nav>
+      <a class="btn-ghost" href="index.html">Вход</a>
+      <a class="btn-ghost" href="countries.html">Страны</a>
+      <a class="btn-ghost" href="map.html">Карта</a>
+      <a class="btn-ghost" href="quiz.html">Викторина</a>
+      <a class="btn-ghost" href="contact.html">Контакты</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container fade-in">
+    <section class="grid">
+      <article class="card">
+        <h1>Планировщик поездки</h1>
+        <p class="muted">Выбери страну, укажи даты</p>
+      </article>
+
+      <article class="card">
+        <h2>Форма</h2>
+        <form class="form" onsubmit="return false;">
+          <label>Страна назначения
+            <select required>
+              <option disabled selected>Выберите страну</option>
+              <option>Кыргызстан</option>
+              <option>Япония</option>
+              <option>Италия</option>
+              <option>США</option>
+              <option>Турция</option>
+            </select>
+          </label>
+
+          <label>Дата вылета
+            <input type="date" required />
+          </label>
+
+          <label>Дата возвращения
+            <input type="date" required />
+          </label>
+
+          <label>Цель поездки
+            <select required>
+              <option>Отдых</option>
+              <option>Учёба</option>
+              <option>Работа</option>
+              <option>Исследование</option>
+            </select>
+          </label>
+
+          <a class="btn-primary block" href="countries.html">Собрать сводку</a>
+        </form>
+      </article>
+
+      <article class="card span-2">
+        <h2>Подсказки</h2>
+        <ul class="list">
+          <li>Проверь загранпаспорт и визовые требования.</li>
+          <li>Выбери страховку для путешествий.</li>
+          <li>Изучи климат и местную валюту перед поездкой.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">2025</footer>
+</body>
+</html>

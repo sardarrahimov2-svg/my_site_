@@ -1,0 +1,359 @@
+:root{
+  --bg:        #0b1020;
+  --bg-soft:   #0f1630;
+  --card:      #121933;
+  --text:      #eaf0ff;
+  --muted:     #9fb0d9;
+  --line:      rgba(255,255,255,.12);
+  --line-2:    rgba(255,255,255,.08);  
+  --accent:    #6ea8fe;
+  --accent-2:  #9d7dff;
+  --ok:        #25d366;
+
+  --radius-sm: .6rem;
+  --radius:    1rem;
+  --radius-lg: 1.4rem;
+
+  --shadow-1:  0 8px 30px rgba(0,0,0,.35);
+  --shadow-2:  0 12px 40px rgba(0,0,0,.45);
+}
+
+/* ---------- Base ---------- */
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1100px 700px at 10% -10%, #18214a 0%, transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, #101a3e 0%, transparent 60%),
+    var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Utilities */
+a.btn-primary{ text-decoration:none; display:inline-block; }
+.muted{ color:var(--muted); }
+.block{ display:block; width:100%; text-align:center; }
+.hidden{ display:none !important; }
+.fade-in{ animation: fade .5s ease; }
+
+@keyframes fade{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+
+/* Focus ring */
+:where(input,button,a,select):focus-visible{
+  outline:2px solid color-mix(in oklab, var(--accent) 65%, transparent);
+  outline-offset:2px; border-radius:var(--radius-sm);
+}
+
+/* ---------- Auth page ---------- */
+.auth-body{
+  min-height:100%;
+  display:grid; place-items:center;
+  padding:24px;
+  background:
+    radial-gradient(600px 400px at 20% 20%, rgba(255,255,255,.06), transparent 60%),
+    radial-gradient(800px 500px at 80% 0%, rgba(157,125,255,.07), transparent 60%),
+    var(--bg);
+}
+.auth-card{
+  width:min(92vw,460px);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:22px 22px 18px;
+  box-shadow:var(--shadow-2);
+  backdrop-filter:blur(10px);
+  animation:fade .6s ease;
+}
+.logo{ margin:6px 0 2px; font-weight:800; letter-spacing:.2px; }
+.subtitle{ margin:0 0 14px; color:var(--muted); font-size:.95rem; }
+
+.tabs{
+  display:grid; grid-template-columns:1fr 1fr; gap:6px;
+  background:#0d1533; border:1px solid var(--line-2);
+  border-radius:var(--radius); padding:6px; margin:10px 0 14px;
+}
+.tab{
+  appearance:none; border:0; background:transparent; color:#c6d3f5;
+  padding:10px 12px; border-radius:calc(var(--radius) - 6px);
+  cursor:pointer; font-weight:700;
+  transition:.2s transform,.2s background,.2s color;
+}
+.tab:hover{ transform:translateY(-1px); }
+.tab.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#0a0f1f;
+}
+
+.form{ display:grid; gap:12px; }
+label{ display:grid; gap:6px; font-weight:600; font-size:.95rem; }
+input[type="email"],input[type="password"],input[type="text"]{
+  padding:12px 14px; border-radius:var(--radius);
+  border:1px solid var(--line); background:#0b1430; color:var(--text);
+}
+.btn-primary{
+  border:0; padding:12px 14px; border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#0a0f1f; font-weight:800; cursor:pointer;
+  box-shadow:0 6px 18px rgba(110,168,254,.35);
+  transition:.18s transform,.18s box-shadow;
+}
+.btn-primary:hover{ transform:translateY(-1px); box-shadow:0 10px 28px rgba(110,168,254,.45); }
+.auth-footer{ text-align:center; margin-top:12px; color:var(--muted); font-size:.9rem; }
+
+/* ---------- Countries page ---------- */
+.site-header{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 16px; background:rgba(7,11,22,.75);
+  border-bottom:1px solid var(--line-2); backdrop-filter:blur(8px);
+}
+.branding{ display:flex; align-items:center; gap:10px; font-weight:800; }
+.logo-sm{ font-size:22px; }
+.btn-ghost{
+  appearance:none; background:transparent; color:var(--text);
+  border:1px solid var(--line); border-radius:var(--radius-sm);
+  padding:8px 12px; cursor:pointer; transition:.2s;
+}
+.btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+.container{ width:min(1100px,92vw); margin:22px auto; }
+
+/* Controls (если используешь селекты/поиски) */
+.controls{
+  display:flex; flex-wrap:wrap; gap:12px;
+  align-items:center; justify-content:space-between; margin-bottom:12px;
+}
+.select-label{ display:grid; gap:6px; font-weight:600; }
+.select, select, .search{
+  padding:10px 12px; border-radius:var(--radius-sm);
+  border:1px solid var(--line); background:#0b1430; color:var(--text);
+  width:100%; max-width:420px;
+}
+
+/* Picker buttons (5 стран) */
+.picker{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+.pill{
+  appearance:none; border:1px solid var(--line); background:#0b1430; color:var(--text);
+  padding:10px 14px; border-radius:999px; font-weight:700; cursor:pointer;
+  transition:.2s transform,.2s border-color,.2s color,.2s background;
+}
+.pill:hover{ transform:translateY(-1px); border-color:var(--accent); color:var(--accent); }
+.pill.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#0a0f1f; border-color:transparent;
+}
+
+/* Hero with animated blob */
+.hero{
+  position:relative; overflow:hidden;
+  border:1px solid var(--line-2); border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+  padding:18px; display:flex; align-items:center; gap:14px; box-shadow:var(--shadow-1);
+}
+.hero h1{ margin:0; font-size:1.6rem; }
+.hero.pop{ animation: pop .35s ease; }
+.blob{
+  position:absolute; inset:auto auto -30% -30%;
+  width:420px; height:420px; border-radius:50%;
+  background:
+    radial-gradient(closest-side, rgba(110,168,254,.35), transparent 70%),
+    radial-gradient(closest-side, rgba(157,125,255,.25), transparent 72%);
+  filter:blur(18px);
+  animation: float 10s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes float{ from{transform:translate(0,0) scale(1);} to{transform:translate(12%,-8%) scale(1.05);} }
+@keyframes pop{ from{transform:scale(.985); opacity:.7;} to{transform:scale(1); opacity:1;} }
+
+
+/* ---------- Fix for number & date inputs ---------- */
+input[type="number"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #0b1430;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+/* убираем стрелки у числа */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* тёмная иконка календаря */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Grid & cards */
+.grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media (max-width:880px){ .grid{ grid-template-columns:1fr; } }
+
+.card{
+  background:var(--card); border:1px solid var(--line-2);
+  border-radius:var(--radius); padding:16px; box-shadow:var(--shadow-1);
+  animation:fade .4s ease;
+}
+.card h2{ margin:0 0 8px; letter-spacing:.2px; }
+.card h3{ margin:12px 0 8px; }
+.span-2{ grid-column:span 2; }
+@media (max-width:880px){ .span-2{ grid-column:auto; } }
+
+/* Table & list */
+.table-wrap{ overflow:auto; border-radius:var(--radius-sm); border:1px solid var(--line-2); }
+.table{ width:100%; border-collapse:collapse; font-size:.95rem; }
+.table th, .table td{
+  padding:10px 12px; border-bottom:1px solid var(--line-2); text-align:left;
+}
+.table th{ color:var(--muted); font-weight:700; width:34%; }
+
+.list{
+  list-style:none; margin:0; padding:0;
+  display:grid; gap:8px;
+}
+.list li{
+  padding:8px 12px; background:#0d1533;
+  border:1px solid var(--line); border-radius:var(--radius-sm);
+}
+
+/* Footer */
+.site-footer{
+  text-align:center; color:var(--muted);
+  padding:22px 0; border-top:1px solid var(--line-2); margin-top:22px;
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+/* Hero country photo */
+.hero{
+  position:relative; overflow:hidden;
+  border:1px solid var(--line-2); border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+  padding:18px; display:flex; align-items:center; gap:16px;
+  box-shadow: var(--shadow-1);
+}
+
+.hero-photo{
+  width: 1060px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  transform: translateZ(0) scale(1.02);
+  transition: transform .35s ease;
+}
+.hero:hover .hero-photo{ transform: translateZ(0) scale(1.05); }
+
+@media (max-width:600px){
+  .hero{ flex-direction: column; align-items: flex-start; }
+  .hero-photo{ width: 100%; height: 180px; }
+}
+/* ---------- Spacing fix between hero and cards ---------- */
+.hero {
+  margin-bottom: 26px; /* расстояние между фото и таблицами */
+}
+
+.container section {
+  margin-bottom: 20px;
+}
+
+.grid {
+  gap: 20px; /* немного больше расстояние между карточками */
+}
+/* Галерея */
+.gallery-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap:12px;
+}
+.tile{
+  position:relative; margin:0; overflow:hidden; border-radius: var(--radius);
+  border:1px solid var(--line-2); background:#0d1533;
+}
+.tile img{
+  width:100%; height:220px; object-fit:cover;
+  transition: transform .35s ease, filter .35s ease;
+  display:block;
+}
+.tile:hover img{ transform: scale(1.06); filter: saturate(1.08); }
+.tile figcaption{
+  position:absolute; left:10px; bottom:10px; background: rgba(0,0,0,.35);
+  border:1px solid var(--line-2); padding:4px 8px; border-radius: 999px; font-weight:700;
+}
+/* ====== MAP PAGE ====== */
+.map-wrap{ display:grid; gap:10px; }
+.world-svg{
+  width:100%; height:auto; display:block;
+  border:1px solid var(--line-2); border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+  box-shadow: var(--shadow-1);
+}
+.world-svg .continent path{
+  fill: #0d1533; stroke: var(--line-2); stroke-width: 2;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.25));
+}
+.world-svg .pin circle{
+  fill: var(--accent); stroke: #000; stroke-width: 1; 
+  transition: transform .2s ease;
+}
+.world-svg .pin text{
+  fill: var(--text); font-size: 12px; font-weight: 800;
+  text-anchor: middle; pointer-events: none;
+  paint-order: stroke; stroke: rgba(0,0,0,.5); stroke-width: 2px;
+}
+.world-svg a:hover circle{ transform: scale(1.2); }
+.small-hint{ margin: 6px 0 0; font-size:.9rem; }
+
+/* ====== QUIZ PAGE ====== */
+.answer summary{
+  cursor:pointer; user-select:none;
+  padding:8px 10px; border:1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background:#0b1430; color:var(--text);
+}
+.answer[open] summary{
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#0a0f1f; border-color: transparent;
+  font-weight:800;
+}
+.answer p{ margin:10px 0 0; }
+
+/* мелкий акцент на кликабельность «пилюль» внутри викторины */
+.list .pill{
+  display:inline-block; text-decoration:none;
+  padding:8px 12px; border-radius: 999px; border:1px solid var(--line);
+  background:#0b1430; cursor:default; user-select:none;
+}
+
+/* ====== PLANNER PAGE ====== */
+.form a.btn-primary{ text-align:center; }

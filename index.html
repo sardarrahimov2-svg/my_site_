@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Вход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <h1 class="logo">Самые лучшие страны</h1>
+    <p class="subtitle">Логин</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="login" aria-selected="true">Вход</button>
+      <button class="tab" data-tab="register" aria-selected="false">Регистрация</button>
+    </div>
+
+    <!-- ВХОД -->
+    <form id="form-login" class="form" autocomplete="on" onsubmit="return false;">
+      <label>Email
+        <input type="email" placeholder="you@example.com" required />
+      </label>
+      <label>Пароль
+        <input type="password" placeholder="••••••••" required minlength="4" />
+      </label>
+      <!-- просто ссылка на вторую страницу -->
+      <a class="btn-primary block" href="countries.html">Войти</a>
+    </form>
+
+    <!-- РЕГИСТРАЦИЯ -->
+    <form id="form-register" class="form hidden" autocomplete="on" onsubmit="return false;">
+      <label>Имя
+        <input type="text" placeholder="Сардар" required />
+      </label>
+      <label>Возраст
+        <input type="number" placeholder="18" min="5" max="120" required />
+      </label>
+      <label>Дата рождения
+        <input type="date" required />
+      </label>
+      <label>Класс / Статус
+        <select required>
+          <option value="" disabled selected>Выбери вариант</option>
+          <option>8 класс</option>
+          <option>9 класс</option>
+          <option>10 класс</option>
+          <option>11 класс</option>
+          <option>Студент</option>
+          <option>Выпускник</option>
+          <option>Другое</option>
+        </select>
+      </label>
+
+      <!-- можно тоже вести на countries.html, если хочешь -->
+      <a class="btn-primary block" href="countries.html">Зарегистрироваться</a>
+    </form>
+
+    <footer class="auth-footer">2025</footer>
+  </main>
+
+  <script>
+    // Минимальный JS: только переключение вкладок
+    const tabs = document.querySelectorAll('.tab');
+    const formLogin = document.getElementById('form-login');
+    const formRegister = document.getElementById('form-register');
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const mode = btn.dataset.tab;
+        const isLogin = mode === 'login';
+
+        formLogin.classList.toggle('hidden', !isLogin);
+        formRegister.classList.toggle('hidden', isLogin);
+
+        // ARIA состояние (для доступности)
+        tabs.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      });
+    });
+  </script>
+</body>
+</html>

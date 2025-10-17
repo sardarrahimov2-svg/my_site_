@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Контакты Страны</title>
+  <meta name="description" content="Обратная связь: форма для сообщений и контактные данные." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="branding"><span class="logo-sm"></span><strong>СТРАНЫ</strong></div>
+   <nav>
+  <a class="btn-ghost" href="index.html">Вход</a>
+  <a class="btn-ghost" href="countries.html">Страны</a>
+  <a class="btn-ghost" href="map.html">Карта</a>
+  <a class="btn-ghost" href="quiz.html">Викторина</a>
+  <a class="btn-ghost" href="planner.html">Планировщик</a>
+  <a class="btn-ghost" href="gallery.html">Галерея</a>
+  <a class="btn-ghost" href="about.html">О проекте</a>
+  <a class="btn-ghost" href="contact.html">Контакты</a>
+</nav>
+
+  </header>
+
+  <main id="main" class="container fade-in">
+    <section class="grid">
+      <article class="card">
+        <h1>Контакты</h1>
+        <p class="muted">Есть идея или замечание? Напишите нам будем рады обратной связи.</p>
+        <ul class="list">
+          <li>Email: <a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li>Telegram: <a href="https://t.me/username" target="_blank" rel="noopener">t.me/username</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Форма обратной связи</h2>
+        <form class="form" onsubmit="return false;">
+          <label>Ваше имя
+            <input type="text" placeholder="Имя" required />
+          </label>
+          <label>Email
+            <input type="email" placeholder="you@example.com" required />
+          </label>
+          <label>Сообщение
+            <textarea placeholder="Ваше сообщение..." required rows="5" style="resize:vertical;
+              padding:12px 14px; border-radius:var(--radius); border:1px solid var(--line);
+              background:#0b1430; color:var(--text); font-family:inherit;"></textarea>
+          </label>
+          <a class="btn-primary block" href="mailto:hello@example.com?subject=Сообщение%20со%20сайта">Отправить</a>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">2025</footer>
+</body>
+</html>
